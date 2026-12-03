@@ -186,7 +186,7 @@ docker compose exec backend alembic upgrade head
 
 ### Local services
 
-- Frontend: `http://localhost:8080`
+- Frontend: `http://localhost:8088`
 - Backend: `http://localhost:8000`
 - Swagger/OpenAPI: `http://localhost:8000/docs`
 

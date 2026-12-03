@@ -557,9 +557,9 @@ onBeforeUnmount(() => {
                     <div class="flex items-start gap-3">
                         <ToggleSwitch v-model="includeTcgdex" inputId="include-tcgdex-search" />
                         <div class="flex-1">
-                            <label for="include-tcgdex-search" class="block font-medium cursor-pointer">Incluir resultados de TCGdex</label>
+                            <label for="include-tcgdex-search" class="block font-medium cursor-pointer">Buscar también en TCGdex</label>
                             <p class="text-sm text-surface-500 mb-0">
-                                Si la API principal encuentra cartas, tambien sumaremos coincidencias adicionales de TCGdex y evitaremos duplicados evidentes.
+                                Pokémon TCG API se consulta primero. Sin activar esta opción, TCGdex solo se usa si la principal falla o no encuentra cartas. Si la activas, se combinan los resultados sin duplicados.
                             </p>
                         </div>
                     </div>
