@@ -22,7 +22,7 @@ services:
       - .env
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://pokevault:pokevault@db:5432/pokevault}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8088}
       POKEMON_TCG_API_URL: ${POKEMON_TCG_API_URL:-https://api.pokemontcg.io/v2}
       POKEMON_TCG_API_KEY: ${POKEMON_TCG_API_KEY:-}
       MEDIA_ROOT: ${MEDIA_ROOT:-/app/media}
@@ -38,11 +38,11 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
     depends_on:
       - backend
     ports:
-      - "8080:80"
+      - "8088:80"
 
 volumes:
   postgres_data:

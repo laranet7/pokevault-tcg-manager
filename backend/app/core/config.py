@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     tcgdex_api_language: str = "en"
     media_root: str = "./media"
     media_cards_dir: str = "cards"
-    cors_origins: str = "http://localhost:8080"
+    cors_origins: str = "http://localhost:8088"
     seed_default_admin: bool = True
     auth_secret_key: str = "change-me-with-a-long-random-secret"
     auth_token_ttl_hours: int = 24
