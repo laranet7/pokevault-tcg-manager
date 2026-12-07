@@ -15,9 +15,9 @@ from app.core.database import AsyncSessionLocal, engine
 from app.models import Card, CardPriceSnapshot, Collection, CollectionItem, CollectionMember, User
 from app.services.card_media_service import CardMediaService
 
-MAX_TOTAL = 512 * 1024 * 1024
+MAX_TOTAL = 1024 * 1024 * 1024
 MAX_IMAGE = 5 * 1024 * 1024
-MAX_PACKAGE = 128 * 1024 * 1024
+MAX_PACKAGE = 1024 * 1024 * 1024
 MAX_JSON = 32 * 1024 * 1024
 
 def encode(value):
@@ -94,7 +94,7 @@ async def export(username, output, unowned_ids):
                         raise ValueError("Manifest exceeds migration limits.")
                     archive.writestr("manifest.json", payload)
                 if Path(temp).stat().st_size>MAX_PACKAGE:
-                    raise ValueError("Compressed package exceeds 128 MiB.")
+                    raise ValueError(f"Compressed package is {Path(temp).stat().st_size / (1024 * 1024):.2f} MiB; maximum is {MAX_PACKAGE / (1024 * 1024):.0f} MiB.")
                 # Hard-link publication fails rather than overwrites a concurrent output.
                 os.link(temp, output)
             finally:
